@@ -8,7 +8,6 @@ run in Databricks Free Edition on Dec 21, 2026.
 
 ![Measured results](docs/assets/results-visual.gif)
 
-![Measured results](docs/assets/results-visual.png)
 
 ## Status, stated plainly
 
