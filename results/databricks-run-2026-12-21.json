@@ -1,0 +1,79 @@
+{
+  "run_date": "2026-12-21",
+  "workspace": "Databricks Free Edition",
+  "catalog": "nikhil_lab",
+  "schema": "governance",
+  "synthetic_data_only": true,
+  "single_user_workspace": true,
+  "customers_created": 1000,
+  "orders_created": 5000,
+  "delivered_orders": 4000,
+  "recognized_revenue": 1570000.0,
+  "region_revenue": [
+    {
+      "region": "East",
+      "delivered_orders": 1000,
+      "recognized_revenue": 392500.0
+    },
+    {
+      "region": "South",
+      "delivered_orders": 1000,
+      "recognized_revenue": 392500.0
+    },
+    {
+      "region": "West",
+      "delivered_orders": 1000,
+      "recognized_revenue": 392500.0
+    },
+    {
+      "region": "Central",
+      "delivered_orders": 1000,
+      "recognized_revenue": 392500.0
+    }
+  ],
+  "row_filter": {
+    "function": "region_filter",
+    "allowed_regions": [
+      "East",
+      "South"
+    ],
+    "visible_customers": 500,
+    "east_visible": 250,
+    "south_visible": 250,
+    "west_visible": 0,
+    "central_visible": 0
+  },
+  "column_masks": {
+    "email_function": "mask_email",
+    "phone_function": "mask_phone",
+    "masked_rows": 500,
+    "sample_email": "***@example.com",
+    "sample_phone": "***-***-01"
+  },
+  "sensitivity_visible": {
+    "standard": 450,
+    "restricted": 50
+  },
+  "tags": {
+    "table": {
+      "pii": "true",
+      "domain": "retail",
+      "retention": "synthetic-lab"
+    },
+    "email_column": {
+      "pii": "email"
+    },
+    "phone_column": {
+      "pii": "phone"
+    }
+  },
+  "views": {
+    "vw_customer_analyst_rows": 500,
+    "vw_region_revenue_rows": 4
+  },
+  "group_grants": "Documented in SQL for a real workspace, not applied to real groups. Single user Free Edition workspace.",
+  "not_run": [
+    "group grants applied to real analyst groups",
+    "multi-user access test with separate principals"
+  ]
+}
