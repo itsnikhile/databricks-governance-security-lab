@@ -60,7 +60,7 @@ def build():
     # Header
     d.rectangle([M, 56, M+54, 62], fill=RED)
     text(d, (M, 82), "Unity Catalog Governance Architecture", font("SemiBold", 42), NAVY)
-    text(d, (M, 140), "Row filters, column masks, tags, secure views, measured in Databricks",
+    text(d, (M, 140), "Identity-aware row filters, column masks, tags, secure views, measured in Databricks",
          font("Regular", 23), MUTED)
 
     # Top capability cards
@@ -104,9 +104,9 @@ def build():
 
     rx = M + left_w + 24
     panel(d, [rx, y0, W-M, y0+ph], "Governance and Security Layer")
-    kpis = [("500 of 1,000", "customers visible", "row filter, East and South"),
-            ("500 of 500", "rows masked", "email and phone"),
-            ("0", "West and Central visible", "hidden by row filter")]
+    kpis = [("630 of 1,000", "customers visible", "non-admin, East/South standard"),
+            ("630 of 630", "rows masked", "email and phone"),
+            ("0", "restricted visible", "hidden from non-admins")]
     kw = (W - M - rx - 52 - 2*24) / 3
     for i, (big, label, sub) in enumerate(kpis):
         x = rx + 26 + i*(kw+24)
@@ -129,8 +129,8 @@ def build():
                                  ("Synthetic orders", "5,000 rows")]),
               ("Compute", [("Serverless SQL", "access checks"),
                            ("Spark SQL", "policy functions")]),
-              ("Applications", [("Analyst view", "500 rows"),
-                                ("Region revenue view", "4 regions")])]
+              ("Applications", [("Analyst view", "630 rows"),
+                                ("Region revenue view", "East, South only")])]
     bw = (W - 2*M - 2*gap) / 3
     for i, (title, items) in enumerate(bottom):
         x = M + i*(bw+gap)

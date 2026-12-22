@@ -5,59 +5,60 @@
   "schema": "governance",
   "synthetic_data_only": true,
   "single_user_workspace": true,
+  "is_account_group_member_admins": false,
+  "recorded_view": "non-admin, because is_account_group_member('admins') returned false for the current user",
   "customers_created": 1000,
+  "customers_by_region": {
+    "East": 400,
+    "South": 300,
+    "West": 200,
+    "Central": 100
+  },
   "orders_created": 5000,
-  "delivered_orders": 4000,
-  "recognized_revenue": 1570000.0,
+  "visible_orders": 3500,
   "region_revenue": [
     {
       "region": "East",
-      "delivered_orders": 1000,
-      "recognized_revenue": 392500.0
+      "delivered_orders": 1557,
+      "recognized_revenue": 738645.86
     },
     {
       "region": "South",
-      "delivered_orders": 1000,
-      "recognized_revenue": 392500.0
-    },
-    {
-      "region": "West",
-      "delivered_orders": 1000,
-      "recognized_revenue": 392500.0
-    },
-    {
-      "region": "Central",
-      "delivered_orders": 1000,
-      "recognized_revenue": 392500.0
+      "delivered_orders": 1169,
+      "recognized_revenue": 551965.24
     }
   ],
-  "row_filter": {
-    "function": "region_filter",
-    "allowed_regions": [
-      "East",
-      "South"
-    ],
-    "visible_customers": 500,
-    "east_visible": 250,
-    "south_visible": 250,
+  "west_central_in_revenue_view": false,
+  "customer_row_filter": {
+    "function": "customer_filter",
+    "policy": "is_account_group_member('admins') OR (region IN ('East','South') AND sensitivity = 'standard')",
+    "visible_customers": 630,
+    "east_visible": 360,
+    "south_visible": 270,
     "west_visible": 0,
     "central_visible": 0
+  },
+  "orders_row_filter": {
+    "function": "orders_filter",
+    "policy": "is_account_group_member('admins') OR region IN ('East','South')",
+    "visible_orders": 3500
   },
   "column_masks": {
     "email_function": "mask_email",
     "phone_function": "mask_phone",
-    "masked_rows": 500,
-    "sample_email": "***@example.com",
-    "sample_phone": "***-***-01"
+    "policy": "real value for admins, masked value otherwise",
+    "masked_rows": 630,
+    "visible_rows": 630,
+    "sample_email": "***@example.com"
   },
   "sensitivity_visible": {
-    "standard": 450,
-    "restricted": 50
+    "standard": 630,
+    "restricted": 0
   },
   "tags": {
     "table": {
       "pii": "true",
-      "domain": "retail",
+      "domain": "customer",
       "retention": "synthetic-lab"
     },
     "email_column": {
@@ -68,11 +69,13 @@
     }
   },
   "views": {
-    "vw_customer_analyst_rows": 500,
-    "vw_region_revenue_rows": 4
+    "vw_customer_analyst_rows": 630,
+    "vw_region_revenue_rows": 2
   },
+  "admin_view": "Cannot be shown in a single-user workspace. CASE simulation of both branches recorded in SQL and results markdown.",
   "group_grants": "Documented in SQL for a real workspace, not applied to real groups. Single user Free Edition workspace.",
   "not_run": [
+    "true admin view with a separate admin principal",
     "group grants applied to real analyst groups",
     "multi-user access test with separate principals"
   ]
