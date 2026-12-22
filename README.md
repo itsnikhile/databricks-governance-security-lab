@@ -79,3 +79,7 @@ synthetic retail data, rerun in Databricks Free Edition on Dec 21, 2026.
 Nikhil E, Senior AI and Data Engineer.
 Databricks Certified Data Engineer Professional:
 https://credentials.databricks.com/a89a9c2b-e152-4672-9576-d176e17a6712
+
+is_account_group_member('admins') returned false in this workspace, because Free Edition has no account-level admins group, so the run shows the restricted view only. The privileged branch wasn't exercised.
+
+Forced-branch check, recorded Dec 21, 2026: CASE WHEN true returned customer1@example.com and 555-0101. CASE WHEN false returned ***@example.com and ***-***-01. This tests mask logic only, it does not prove a real admin session.

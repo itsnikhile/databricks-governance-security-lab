@@ -78,3 +78,7 @@ cannot be shown in a single-user workspace:
 - True admin view with a separate admin principal
 - Group grants applied to real analyst groups
 - Multi-user access test with separate principals
+
+is_account_group_member('admins') returned false in this workspace, because Free Edition has no account-level admins group, so the run shows the restricted view only. The privileged branch wasn't exercised.
+
+Forced-branch check, recorded Dec 21, 2026: CASE WHEN true returned customer1@example.com and 555-0101. CASE WHEN false returned ***@example.com and ***-***-01. This tests mask logic only, it does not prove a real admin session.
